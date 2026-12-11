@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Restricted bursar application for class and student fee schedules.">
+  <title>Bursar Fee Management | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="backend-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</p>
+      <h1>Bursar fee management</h1>
+      <p class="muted">Manage class fee schedules and student-specific adjustments.</p>
+    </div>
+    <a id="school-portal-link" class="button secondary" href="../fees.html">School portal</a>
+  </header>
+  <main>
+    <section id="signed-out" class="panel">
+      <h2>Bursar sign in</h2>
+      <p class="muted">Only school administrators and authorized bursars can access student and fee records.</p>
+      <form id="signin-form" class="form-grid">
+        <label>Email address
+          <input name="email" type="email" required maxlength="254" autocomplete="username">
+        </label>
+        <label>Password
+          <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="bursar-app" hidden>
+      <div class="panel session-panel">
+        <div>
+          <h2>Fee schedules</h2>
+          <p id="account-label" class="muted"></p>
+        </div>
+        <button id="signout-button" class="button secondary" type="button">Sign out</button>
+      </div>
+      <section class="panel">
+        <h3>Choose class and term</h3>
+        <form id="schedule-form" class="form-grid">
+          <label>Class
+            <select id="class-select" required></select>
+          </label>
+          <label>Academic year
+            <input id="year-input" type="number" min="2000" max="9999" required>
+          </label>
+          <label>Term
+            <select id="term-select" required>
+              <option value="1">Term 1</option>
+              <option value="2">Term 2</option>
+              <option value="3">Term 3</option>
+            </select>
+          </label>
+          <button class="button" type="submit">Open or create schedule</button>
+        </form>
+        <p id="schedule-status" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="schedule-workspace" hidden>
+        <section class="panel">
+          <h3>Class fee items</h3>
+          <p class="muted">These are the default fees for each student in this class and term. Student adjustments are added separately below.</p>
+          <form id="class-item-form" class="form-grid">
+            <label>Fee category
+              <select id="class-category" required></select>
+            </label>
+            <label>Amount (UGX)
+              <input name="amount" type="number" min="1" max="9007199254740991" step="1" required>
+            </label>
+            <button class="button" type="submit">Add class fee</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fee category</th><th>Amount (UGX)</th><th>Actions</th></tr></thead>
+              <tbody id="class-items"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Student fee structures</h3>
+          <p class="muted">Students are loaded from the school database. Add a positive amount for an extra charge or a negative amount for a waiver. The database prevents a fee category from going below zero.</p>
+          <div id="student-fee-list" class="student-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>Fee categories</h3>
+          <form id="category-form" class="form-grid">
+            <label>Category name
+              <input name="name" required minlength="2" maxlength="100">
+            </label>
+            <label>Category code
+              <input name="code" required minlength="2" maxlength="40" pattern="[A-Za-z0-9_-]+" autocomplete="off">
+            </label>
+            <button class="button secondary" type="submit">Add category</button>
+          </form>
+          <p id="category-status" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+      <p id="app-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

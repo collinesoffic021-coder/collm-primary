@@ -2,4 +2,5 @@
 window.COLLM_BACKEND = {
   supabaseUrl: "https://wdrctecyodpffnfcgvct.supabase.co",
   supabaseAnonKey: "sb_publishable_T_oVlmtgmBQ2676VuzoJqw_gxmEm5XD",
+  bursarAppUrl: "bursar/index.html",
 };

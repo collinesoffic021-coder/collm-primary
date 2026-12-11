@@ -13,6 +13,7 @@ Static school portal pages live at the project root and share `css/style.css` an
 - A payment is marked paid only after the IPN independently verifies it against Pesapal. The browser redirect alone is not proof of payment.
 - Supabase Auth creates parent accounts and PAR codes. Admin-enrolled students receive STU codes; each parent-to-student link requires separate admin approval.
 - The public class roster exposes only class, first name and last initial. Student details and invoices are limited to signed-in parents with an approved link and school administrators.
+- Class and student fee schedules are relational records in Supabase. Fee data is visible only to authorized fee managers and parents with approved student links.
 
 ## Supabase setup
 
@@ -47,6 +48,8 @@ Static school portal pages live at the project root and share `css/style.css` an
 
 9. Serve the site over HTTP(S), not `file://`, and set `APP_URL`/`APP_ORIGIN` to its exact public origin.
 
+   For this GitHub Pages deployment, set `APP_ORIGIN` to `https://collinesoffic021-coder.github.io` (no trailing slash and no `/collm-primary` path). Set `APP_URL` to `https://collinesoffic021-coder.github.io/collm-primary/`; the teacher invitation redirect uses this base path. Add `https://collinesoffic021-coder.github.io/collm-primary/teacher.html` to Supabase Auth's allowed redirect URLs.
+
 ## Parent and student accounts
 
 1. Parents register and sign in through `login.html`. Public registration always creates a parent account; it never grants administrator access.
@@ -75,6 +78,21 @@ Static school portal pages live at the project root and share `css/style.css` an
 
    Continue to use school-confirmed fee amounts and guardian email addresses. Invoices without a `student_id` are not shown in student accounts. Existing invoice/payment checkout remains available through the Fees page.
 
+## Bursar fee application
+
+The separate web application lives in `bursar/` and can be deployed as its own static site for use on the bursar's desktop. The Fees page links to it; set `bursarAppUrl` in `js/backend-config.js` to its deployed URL when it is hosted separately. Keep the Supabase URL and public anon/publishable key in `bursar/backend-config.js` synchronized with `js/backend-config.js`, and set `schoolPortalUrl` to the main school's Fees page. These are public client values; never put service-role keys in either config file.
+
+Apply the new migration with `supabase db push`. To authorize a bursar, first create the account in Supabase Auth, then have the trusted project owner grant the role:
+
+```sql
+insert into public.school_bursars (user_id)
+select id from auth.users
+where lower(email) = lower('bursar@example.com')
+on conflict do nothing;
+```
+
+School administrators can also sign in to the bursar app. The bursar selects a class, academic year and term, sets class-default fee items, and adds individual student charges or waivers. A fee schedule is created for each active student in that class; newly enrolled students receive matching schedules automatically. Parents see only their approved student's fee breakdown in a category bar chart in the student portal. The bursar app edits fee structures; existing invoice checkout and payment confirmation remain separate.
+
 ## Teacher accounts and assessments
 
 1. In Supabase Authentication settings, enable email invitations and add the exact teacher portal URL (for example `https://your-school-site.example/teacher.html`) to the allowed redirect URLs. The invitation email takes each teacher to `teacher.html` to set a password; staff IDs identify accounts and are not passwords.
@@ -90,7 +108,7 @@ Static school portal pages live at the project root and share `css/style.css` an
    ```
 
    Keep the Meta token in Supabase secrets only. If WhatsApp delivery is not configured or fails, the administrator can still view and provide the staff ID manually; delivery status is saved with the teacher record. Resend only after checking whether a previous message was delivered.
-4. A class teacher is assigned to exactly one class and can add students to that class, mark them inactive, and enter or edit marks for that class. Only the head administrator can transfer students between classes or change fee structures. A subject teacher can enter or edit marks only for their assigned class/subject combinations and has no fee or roster-management permissions.
+4. A class teacher is assigned to exactly one class and can add students to that class, mark them inactive, and enter or edit marks for that class. Only the head administrator can transfer students between classes; fee schedules are managed by administrators and authorized bursars in the separate bursar application. A subject teacher can enter or edit marks only for their assigned class/subject combinations and has no fee or roster-management permissions. Active teachers and administrators can publish, edit and delete News & Events updates.
 5. Teachers sign in at `teacher.html`. Assessment records include a date, subject, name, score and maximum score. Parent dashboards show the linked student's normalized percentage trend by subject: green for improvement, red for decline and neutral when unchanged or there is not enough history. A student's STU code is an identifier, not a way to bypass the parent's sign-in and administrator-approved link.
 
 ## Prepare fee invoices

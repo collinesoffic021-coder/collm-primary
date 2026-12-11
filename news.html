@@ -43,13 +43,14 @@
         <p id="news-publish-status" class="form-note" role="status" aria-live="polite" hidden></p>
         <section id="admin-news-publisher" class="panel" hidden>
           <h3>Publish News & Photo</h3>
-          <p class="muted">Main administrator publishing: add a story or event photo for visitors and parents.</p>
+          <p class="muted">Administrators and active teachers can publish and update stories and event photos.</p>
           <form id="news-publish-form" class="form-grid">
+            <input id="news-post-id" name="post_id" type="hidden">
             <label class="full-width">Title *<input name="title" required maxlength="160" placeholder="School event or announcement"></label>
             <label class="full-width">Story<textarea name="story" rows="5" maxlength="4000" placeholder="Write the school update here"></textarea></label>
             <label>Event date<input name="event_date" type="date"></label>
             <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-            <div class="full-width"><button class="button" type="submit">Publish update</button></div>
+            <div class="full-width"><button class="button" type="submit">Publish update</button><button id="news-edit-cancel" class="button secondary-button" type="button" hidden>Cancel edit</button></div>
           </form>
         </section>
         <section class="panel"><h3>School Updates</h3><p class="muted">Verified announcements, event dates, achievements and photos.</p><div id="news-list" class="news-list"><div class="news-placeholder"><span class="pill">Announcement</span><h4>Loading school updates...</h4></div></div></section>

@@ -13,6 +13,10 @@ document.querySelectorAll("[data-year]").forEach((element) => {
 });
 
 const backendConfig = window.COLLM_BACKEND || {};
+const bursarAppLink = document.getElementById("bursar-app-link");
+if (bursarAppLink && backendConfig.bursarAppUrl) {
+  bursarAppLink.href = backendConfig.bursarAppUrl;
+}
 
 function showFormMessage(form, text, isError = false) {
   const message = form.querySelector("#form-message");
@@ -272,6 +276,28 @@ async function isSchoolAdminSession(session) {
   return Boolean(await readApiResponse(response));
 }
 
+async function isActiveTeacherSession(session) {
+  const rows = await portalRequest(
+    `teacher_profiles?select=user_id&user_id=eq.${encodeURIComponent(session.user.id)}&active=eq.true`,
+  );
+  return rows.length > 0;
+}
+
+async function isTeacherSession(session) {
+  const rows = await portalRequest(
+    `teacher_profiles?select=user_id&user_id=eq.${encodeURIComponent(session.user.id)}`,
+  );
+  return rows.length > 0;
+}
+
+async function isSchoolBursarSession() {
+  const result = await portalRequest("rpc/is_school_bursar", {
+    method: "POST",
+    body: {},
+  });
+  return Boolean(result);
+}
+
 async function callAuthenticatedFunction(functionName, payload) {
   const session = await currentPortalSession();
   if (!session) throw new Error("Please sign in to continue.");
@@ -408,6 +434,13 @@ async function applyRoleBasedNavigation() {
   const parentLink = getLink("parent", "login.html", "♙", "Parent sign in");
   const adminLink = getLink("admin", "admin.html", "⚙", "Admin sign in");
   const teacherLink = getLink("teacher", "teacher.html", "♧", "Teacher portal");
+  const bursarLink = getLink(
+    "bursar",
+    backendConfig.bursarAppUrl || "bursar/index.html",
+    "＄",
+    "Bursar fee management",
+  );
+  bursarLink.hidden = true;
 
   let session;
   try {
@@ -421,8 +454,12 @@ async function applyRoleBasedNavigation() {
   if (!session) return;
 
   let isAdmin = false;
+  let isTeacher = false;
+  let isBursar = false;
   try {
     isAdmin = await isSchoolAdminSession(session);
+    if (!isAdmin) isTeacher = await isTeacherSession(session);
+    if (!isAdmin && !isTeacher) isBursar = await isSchoolBursarSession();
   } catch (error) {
     const status = nav.parentElement.querySelector(".sidebar-bottom");
     if (status) status.textContent = `Account role could not be loaded: ${error.message}`;
@@ -436,22 +473,37 @@ async function applyRoleBasedNavigation() {
     });
   }
 
-  parentLink.href = "students.html";
-  parentLink.querySelectorAll("span")[1].textContent = isAdmin ? "Admin portal" : "Parent portal";
-  adminLink.hidden = isAdmin;
-  parentLink.classList.toggle("active", window.location.pathname.endsWith("/students.html"));
+  parentLink.href = isTeacher
+    ? "teacher.html"
+    : isBursar ? (backendConfig.bursarAppUrl || "bursar/index.html") : "students.html";
+  parentLink.querySelectorAll("span")[1].textContent = isAdmin
+    ? "Admin portal"
+    : isTeacher ? "Teacher portal" : isBursar ? "Bursar app" : "Parent portal";
+  parentLink.querySelector(".nav-icon").textContent = isAdmin ? "⚙"
+    : isTeacher ? "♧" : isBursar ? "＄" : "♙";
+  adminLink.hidden = isAdmin || isTeacher || isBursar;
+  teacherLink.hidden = isAdmin || isTeacher || isBursar;
+  bursarLink.hidden = !isAdmin;
+  parentLink.classList.toggle(
+    "active",
+    window.location.pathname.endsWith(isTeacher ? "/teacher.html"
+      : isBursar ? "/bursar/index.html" : "/students.html"),
+  );
   teacherLink.classList.toggle("active", window.location.pathname.endsWith("/teacher.html"));
 
   const avatar = document.querySelector(".top-actions .avatar");
-  if (avatar) avatar.textContent = isAdmin ? "A" : "P";
+  if (avatar) avatar.textContent = isAdmin ? "A" : isTeacher ? "T" : isBursar ? "$" : "P";
   const todayLabel = document.querySelector(".top-actions .today-label");
-  if (todayLabel) todayLabel.textContent = isAdmin ? "School administrator" : "Parent portal";
+  if (todayLabel) {
+    todayLabel.textContent = isAdmin ? "School administrator"
+      : isTeacher ? "Teacher portal" : isBursar ? "Bursar access" : "Parent portal";
+  }
 }
 
 async function uploadNewsPhoto(file) {
   if (!file) return null;
   const session = await currentPortalSession();
-  if (!session) throw new Error("Please sign in as the school administrator.");
+  if (!session) throw new Error("Please sign in as an administrator or active teacher.");
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").replace(/^\.+/, "");
   const path = `${session.user.id}/${Date.now()}-${safeName}`;
@@ -486,8 +538,16 @@ async function loadPublishedNews() {
     );
     const posts = await readApiResponse(response);
     if (!posts.length) {
-      newsList.innerHTML = '<div class="news-placeholder"><span class="pill">Announcement</span><h4>No published news yet</h4><p>The main administrator can publish school stories and photos here.</p></div>';
+      newsList.innerHTML = '<div class="news-placeholder"><span class="pill">Announcement</span><h4>No published news yet</h4><p>An administrator or active teacher can publish school stories and photos here.</p></div>';
       return;
+    }
+
+    let canEdit = false;
+    try {
+      const session = await currentPortalSession();
+      canEdit = Boolean(session && await isSchoolNewsEditor(session));
+    } catch (error) {
+      console.error("News editor access could not be checked.", error);
     }
 
     posts.forEach((post) => {
@@ -509,6 +569,34 @@ async function loadPublishedNews() {
       if (date) body.append(makeSimpleElement("time", "news-date", date));
       body.append(makeSimpleElement("h4", "", post.title));
       if (post.story) body.append(makeSimpleElement("p", "", post.story));
+      if (canEdit) {
+        const controls = document.createElement("div");
+        controls.className = "news-controls";
+        const editButton = makeSimpleElement("button", "button secondary-button", "Edit update");
+        editButton.type = "button";
+        editButton.addEventListener("click", () => beginNewsEdit(post));
+        const deleteButton = makeSimpleElement("button", "button secondary-button", "Delete update");
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", async () => {
+          if (!window.confirm(`Delete "${post.title}"?`)) return;
+          deleteButton.disabled = true;
+          try {
+            await portalRequest(`school_news?id=eq.${encodeURIComponent(post.id)}`, {
+              method: "DELETE",
+            });
+            await loadPublishedNews();
+            await loadLatestNews();
+            await loadPublishedGallery();
+          } catch (error) {
+            deleteButton.disabled = false;
+            const status = document.getElementById("news-publish-status");
+            status.hidden = false;
+            setPortalMessage(status, error.message, true);
+          }
+        });
+        controls.append(editButton, deleteButton);
+        body.append(controls);
+      }
       article.append(body);
       newsList.append(article);
     });
@@ -516,6 +604,33 @@ async function loadPublishedNews() {
     newsList.innerHTML = "";
     newsList.append(makeSimpleElement("p", "form-note", `News could not be loaded: ${error.message}`));
   }
+}
+
+async function isSchoolNewsEditor(session) {
+  if (await isSchoolAdminSession(session)) return true;
+  return isActiveTeacherSession(session);
+}
+
+function beginNewsEdit(post) {
+  const form = document.getElementById("news-publish-form");
+  if (!form) return;
+  form.elements.post_id.value = post.id;
+  form.elements.title.value = post.title;
+  form.elements.story.value = post.story || "";
+  form.elements.event_date.value = post.event_date || "";
+  form.elements.photo.value = "";
+  form.querySelector('button[type="submit"]').textContent = "Save update";
+  document.getElementById("news-edit-cancel").hidden = false;
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function resetNewsEditor() {
+  const form = document.getElementById("news-publish-form");
+  if (!form) return;
+  form.reset();
+  form.elements.post_id.value = "";
+  form.querySelector('button[type="submit"]').textContent = "Publish update";
+  document.getElementById("news-edit-cancel").hidden = true;
 }
 
 async function loadLatestNews() {
@@ -611,9 +726,9 @@ async function wireNewsPublisher() {
   try {
     const session = await currentPortalSession();
     if (!session) return;
-    const isAdmin = await isSchoolAdminSession(session);
-    if (!isAdmin) return;
+    if (!await isSchoolNewsEditor(session)) return;
     publisher.hidden = false;
+    document.getElementById("news-edit-cancel").addEventListener("click", resetNewsEditor);
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -625,21 +740,32 @@ async function wireNewsPublisher() {
       try {
         const values = new FormData(form);
         const photo = values.get("photo");
-        const imageUrl = photo && photo.size ? await uploadNewsPhoto(photo) : null;
-        const post = await portalRequest("school_news", {
-          method: "POST",
-          body: {
+        const postId = values.get("post_id");
+        const payload = {
             title: values.get("title"),
             story: values.get("story") || "",
             event_date: values.get("event_date") || null,
-            image_url: imageUrl,
             published: true,
-            published_by: (await currentPortalSession()).user.id,
-          },
-        });
+        };
+        if (photo && photo.size) payload.image_url = await uploadNewsPhoto(photo);
+        let post;
+        if (postId) {
+          post = await portalRequest(`school_news?id=eq.${encodeURIComponent(postId)}`, {
+            method: "PATCH",
+            body: payload,
+          });
+        } else {
+          post = await portalRequest("school_news", {
+            method: "POST",
+            body: {
+              ...payload,
+              published_by: (await currentPortalSession()).user.id,
+            },
+          });
+        }
         if (!post || !post.length) throw new Error("The update was not published.");
-        setPortalMessage(status, "Update and photo published to News & Events.");
-        form.reset();
+        setPortalMessage(status, postId ? "News update saved." : "Update published to News & Events.");
+        resetNewsEditor();
         await loadPublishedNews();
         await loadPublishedGallery();
       } catch (error) {
@@ -878,6 +1004,81 @@ if (studentPortal) {
 
   const money = (amount, currency) => `${currency} ${new Intl.NumberFormat().format(amount)}`;
 
+  function renderFeeStructure(parentCard, records) {
+    const section = document.createElement("section");
+    section.className = "performance-section fee-structure-section";
+    section.append(makeText("h4", "Fee structure"));
+    if (!records.length) {
+      section.append(makeText("p", "No fee structure is currently available for this student."));
+      parentCard.append(section);
+      return;
+    }
+
+    const terms = new Map();
+    records.forEach((record) => {
+      const key = `${record.academic_year}-${record.term}`;
+      if (!terms.has(key)) terms.set(key, []);
+      terms.get(key).push(record);
+    });
+
+    terms.forEach((items) => {
+      const heading = makeText("h5", `${items[0].academic_year} · Term ${items[0].term}`);
+      section.append(heading);
+      const total = items.reduce((sum, item) => sum + Number(item.total_amount), 0);
+      section.append(makeText("p", `Total: ${money(total, "UGX")}`));
+
+      const rowHeight = 38;
+      const chart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      chart.setAttribute("viewBox", `0 0 620 ${Math.max(58, items.length * rowHeight + 20)}`);
+      chart.setAttribute("role", "img");
+      chart.setAttribute(
+        "aria-label",
+        `${items[0].class_name} ${items[0].academic_year} Term ${items[0].term} fee breakdown totaling ${money(total, "UGX")}`,
+      );
+      chart.classList.add("assessment-chart", "fee-structure-chart");
+      const maximum = Math.max(...items.map((item) => Number(item.total_amount)), 1);
+      items.forEach((item, index) => {
+        const y = 18 + index * rowHeight;
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", "0");
+        label.setAttribute("y", String(y + 17));
+        label.setAttribute("class", "chart-axis-label fee-category-label");
+        label.textContent = item.category_name;
+        const background = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        background.setAttribute("x", "190");
+        background.setAttribute("y", String(y));
+        background.setAttribute("width", "300");
+        background.setAttribute("height", "22");
+        background.setAttribute("rx", "5");
+        background.setAttribute("fill", "#e4eae2");
+        const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        bar.setAttribute("x", "190");
+        bar.setAttribute("y", String(y));
+        bar.setAttribute("width", String(Math.max(0, (Number(item.total_amount) / maximum) * 300)));
+        bar.setAttribute("height", "22");
+        bar.setAttribute("rx", "5");
+        bar.setAttribute("fill", "#075b38");
+        const amount = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        amount.setAttribute("x", "610");
+        amount.setAttribute("y", String(y + 17));
+        amount.setAttribute("text-anchor", "end");
+        amount.setAttribute("class", "chart-axis-label fee-chart-amount");
+        amount.textContent = new Intl.NumberFormat().format(Number(item.total_amount));
+        chart.append(label, background, bar, amount);
+        const delta = Number(item.adjustment_amount);
+        if (delta) {
+          section.append(makeText(
+            "p",
+            `${item.category_name}: ${delta > 0 ? "additional charge" : "waiver"} ${money(Math.abs(delta), "UGX")}.`,
+            "muted",
+          ));
+        }
+      });
+      section.append(chart);
+    });
+    parentCard.append(section);
+  }
+
   async function loadParentPortal(session) {
     const profileRows = await portalRequest(`parent_profiles?select=parent_code,full_name&user_id=eq.${encodeURIComponent(session.user.id)}`);
     const parentProfile = profileRows[0];
@@ -903,6 +1104,14 @@ if (studentPortal) {
           makeText("h4", child.full_name),
           makeText("p", `${child.class_name} · ${child.student_code}`),
         );
+        try {
+          const feeStructure = await portalRequest(
+            `student_fee_breakdown?select=class_name,academic_year,term,category_name,class_amount,adjustment_amount,total_amount&student_id=eq.${encodeURIComponent(child.id)}&order=academic_year.desc,term.asc,category_name.asc`,
+          );
+          renderFeeStructure(card, feeStructure);
+        } catch (error) {
+          card.append(makeText("p", `Fee structure could not be loaded: ${error.message}`, "form-note"));
+        }
         try {
           const invoices = await portalRequest(
             `invoices?select=invoice_number,amount_due,amount_paid,currency,status,due_date&student_id=eq.${encodeURIComponent(child.id)}&order=created_at.desc`,
@@ -1000,15 +1209,31 @@ if (studentPortal) {
       }
       signedOutArea.hidden = true;
       const isAdmin = await isSchoolAdminSession(session);
+      const isTeacher = !isAdmin && await isTeacherSession(session);
+      const isBursar = !isAdmin && !isTeacher && await isSchoolBursarSession();
       sessionActions.hidden = false;
       document.getElementById("portal-role-label").textContent = isAdmin
         ? `Signed in as school administrator (${session.user.email})`
-        : `Signed in as parent (${session.user.email})`;
-      parentArea.hidden = isAdmin;
+        : isTeacher
+          ? `Signed in as teacher (${session.user.email})`
+          : isBursar
+            ? `Signed in as bursar (${session.user.email})`
+            : `Signed in as parent (${session.user.email})`;
+      document.getElementById("staff-account-area").hidden = !isTeacher && !isBursar;
+      if (isBursar) {
+        document.querySelector("#staff-account-area span").textContent =
+          "Manage class fee schedules and individual student adjustments in the bursar application.";
+        document.querySelector("#staff-account-area a").href =
+          backendConfig.bursarAppUrl || "bursar/index.html";
+        document.querySelector("#staff-account-area a").textContent = "Open bursar app";
+      }
+      parentArea.hidden = isAdmin || isTeacher || isBursar;
       adminArea.hidden = !isAdmin;
       if (isAdmin) {
         await loadAdminPortal(session);
-      } else {
+      } else if (isTeacher) {
+        signedOutArea.hidden = true;
+      } else if (!isBursar) {
         await loadParentPortal(session);
       }
     } catch (error) {
