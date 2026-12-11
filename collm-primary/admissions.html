@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Online applications, admission steps and applicant information.">
+  <title>Admissions | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="about.html"><span class="nav-icon">ⓘ</span><span>About Us</span></a>
+        <a class="nav-link active" href="admissions.html"><span class="nav-icon">▣</span><span>Admissions</span></a>
+        <a class="nav-link " href="fees.html"><span class="nav-icon">＄</span><span>Fees & Payments</span></a>
+        <a class="nav-link " href="academics.html"><span class="nav-icon">▤</span><span>Academics</span></a>
+        <a class="nav-link " href="calendar.html"><span class="nav-icon">▦</span><span>Calendar</span></a>
+        <a class="nav-link " href="gallery.html"><span class="nav-icon">▧</span><span>Gallery</span></a>
+        <a class="nav-link " href="news.html"><span class="nav-icon">▣</span><span>News & Events</span></a>
+        <a class="nav-link " href="students.html"><span class="nav-icon">♙</span><span>Students</span></a>
+        <a class="nav-link " href="classes.html"><span class="nav-icon">▥</span><span>Classes</span></a>
+        <a class="nav-link " href="attendance.html"><span class="nav-icon">✓</span><span>Attendance</span></a>
+        <a class="nav-link " href="reports.html"><span class="nav-icon">▥</span><span>Reports</span></a>
+        <a class="nav-link " href="staff.html"><span class="nav-icon">♧</span><span>Staff</span></a>
+        <a class="nav-link " href="library.html"><span class="nav-icon">▤</span><span>Library</span></a>
+        <a class="nav-link " href="events.html"><span class="nav-icon">☆</span><span>Events</span></a>
+        <a class="nav-link " href="contact.html"><span class="nav-icon">☎</span><span>Contact</span></a>
+        <a class="nav-link " href="location.html"><span class="nav-icon">⌖</span><span>Location</span></a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a class="nav-link " href="help.html"><span class="nav-icon">?</span><span>Help</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> School portal</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Admissions</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">School Portal</span><span class="avatar">C</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Admissions</span></div>
+        
+        <section class="panel"><p class="muted">Follow these steps to apply to Collm Nursery and Primary School.</p>
+          <div class="steps"><div class="step current"><b>1</b><strong>Fill application</strong><small>Provide learner details</small></div><div class="step"><b>2</b><strong>Submit documents</strong><small>Provide required records</small></div><div class="step"><b>3</b><strong>Interview</strong><small>Meet the school team</small></div><div class="step"><b>4</b><strong>Admission</strong><small>Receive confirmation</small></div></div>
+        </section>
+        <section class="panel"><div class="panel-heading"><h3>Online Application Form</h3><span class="required">Required fields *</span></div>
+          <form class="form-grid" id="admission-form"><label>Learner's full name *<input name="learner_name" required maxlength="120" placeholder="Enter learner's name"></label><label>Date of birth *<input name="date_of_birth" required type="date"></label><label>Class applying for *<select name="class_applied" required><option value="">Select class</option><option>Baby Class</option><option>Middle Class</option><option>Top Class</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>Primary 7</option></select></label><label>Parent/Guardian name *<input name="guardian_name" required maxlength="120" placeholder="Enter parent or guardian name"></label><label>Phone number *<input name="phone" required type="tel" maxlength="30" placeholder="+256 ..."></label><label>Email address<input name="guardian_email" type="email" maxlength="254" placeholder="Optional"></label><label class="full-width">Additional information<textarea name="additional_information" rows="3" maxlength="2000" placeholder="Anything the school should know?"></textarea></label><label class="full-width checkbox"><input name="consent" value="true" required type="checkbox"> I confirm that the information provided is accurate.</label><div class="full-width"><button class="button" type="submit">Submit application →</button><p class="form-note" id="form-message" role="status"></p></div></form>
+        </section>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

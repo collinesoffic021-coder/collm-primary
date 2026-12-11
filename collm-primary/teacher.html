@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teacher portal for class rosters and assessment marks.">
+  <title>Teacher Portal | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link" href="students.html"><span class="nav-icon">♙</span><span>Students</span></a>
+        <a class="nav-link" href="classes.html"><span class="nav-icon">▥</span><span>Public class roster</span></a>
+        <a class="nav-link" href="staff.html"><span class="nav-icon">♧</span><span>Staff directory</span></a>
+        <a class="nav-link active" href="teacher.html"><span class="nav-icon">▣</span><span>Teacher portal</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Staff access</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Teacher Portal</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">Staff access</span><span class="avatar">T</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Teacher portal</span></div>
+        <div id="teacher-portal">
+          <section id="teacher-signed-out" class="panel">
+            <h3>Teacher sign in</h3>
+            <p class="muted">Use the email address from your school invitation. CLA/TAR staff IDs identify your account; they are not passwords.</p>
+            <form id="signin-form" data-redirect="teacher.html" class="form-grid">
+              <label>Email address *<input name="email" required type="email" maxlength="254" autocomplete="username"></label>
+              <label>Password *<input name="password" required type="password" autocomplete="current-password"></label>
+              <div class="full-width"><button class="button" type="submit">Sign in</button></div>
+            </form>
+            <p id="auth-message" class="form-note" role="status" aria-live="polite"></p>
+          </section>
+          <section id="teacher-invite-setup" class="panel" hidden>
+            <h3>Set your teacher portal password</h3>
+            <p class="muted">Choose a password for the account invited by the school. Your staff ID is not a password.</p>
+            <form id="teacher-password-form" class="form-grid">
+              <label>New password *<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+              <div class="full-width"><button class="button" type="submit">Set password</button></div>
+            </form>
+            <p id="teacher-setup-message" class="form-note" role="status" aria-live="polite"></p>
+          </section>
+          <div id="teacher-dashboard" hidden>
+            <section class="panel">
+              <div class="panel-heading"><div><h3 id="teacher-heading">Teacher</h3><p id="teacher-role-summary" class="muted"></p></div><button id="teacher-signout" class="button secondary-button" type="button">Sign out</button></div>
+              <div class="tab-list" role="tablist" aria-label="Teacher account tabs">
+                <button class="button secondary-button" type="button" data-teacher-tab="name" role="tab" aria-selected="true">Name and assignment</button>
+                <button class="button secondary-button" type="button" data-teacher-tab="code" role="tab" aria-selected="false">Access code</button>
+              </div>
+              <section id="teacher-name-panel" class="staff-panel" role="tabpanel"><p id="teacher-assignment-summary"></p></section>
+              <section id="teacher-code-panel" class="staff-panel" role="tabpanel" hidden><p>Your staff ID: <strong id="teacher-code"></strong></p><p class="muted">This code identifies you. Keep using your email and password to sign in.</p></section>
+            </section>
+            <section id="teacher-roster-panel" class="panel" hidden>
+              <h3>My class roster</h3>
+              <p class="muted">Your class size is calculated from active student records. You may enroll a student into your class or mark a student as no longer active. Only the head administrator can transfer students to another class.</p>
+              <form id="teacher-enroll-student-form" class="form-grid">
+                <label>Student full name *<input name="full_name" required minlength="2" maxlength="120"></label>
+                <label>Date of birth<input name="date_of_birth" type="date"></label>
+                <div class="full-width"><button class="button" type="submit">Add student to my class</button></div>
+              </form>
+              <div id="teacher-roster" class="student-list"><p>Loading class roster...</p></div>
+            </section>
+            <section class="panel">
+              <h3>Enter assessment marks</h3>
+              <p class="muted">Enter a dated score and maximum score for a student. Parents see the percentage trend for approved linked students.</p>
+              <form id="teacher-assessment-form" class="form-grid">
+                <label id="assessment-assignment-field">Class and subject *
+                  <select name="assignment_id" id="assessment-assignment" required></select>
+                </label>
+                <label id="class-teacher-subject-field" hidden>Subject *
+                  <input name="class_teacher_subject" id="class-teacher-subject" maxlength="80">
+                </label>
+                <label>Student *
+                  <select name="student_id" id="assessment-student" required><option value="">Choose a class first</option></select>
+                </label>
+                <label>Assessment name *<input name="assessment_name" required minlength="2" maxlength="120" placeholder="e.g. Mathematics test 1"></label>
+                <label>Assessment date *<input name="assessment_date" type="date" required></label>
+                <label>Score *<input name="score" type="number" min="0" step="0.01" required></label>
+                <label>Maximum score *<input name="max_score" type="number" min="0.01" step="0.01" required></label>
+                <div class="full-width">
+                  <button class="button" type="submit">Save assessment</button>
+                  <button id="teacher-assessment-cancel" class="button secondary-button" type="button" hidden>Cancel edit</button>
+                </div>
+              </form>
+              <p id="teacher-message" class="form-note" role="status" aria-live="polite"></p>
+              <h4>Recorded assessments</h4>
+              <div id="teacher-assessment-list" class="student-list"><p>Select a student and subject to view marks.</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

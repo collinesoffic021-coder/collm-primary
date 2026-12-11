@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the teachers and school support team.">
+  <title>Staff | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="about.html"><span class="nav-icon">ⓘ</span><span>About Us</span></a>
+        <a class="nav-link " href="admissions.html"><span class="nav-icon">▣</span><span>Admissions</span></a>
+        <a class="nav-link " href="fees.html"><span class="nav-icon">＄</span><span>Fees & Payments</span></a>
+        <a class="nav-link " href="academics.html"><span class="nav-icon">▤</span><span>Academics</span></a>
+        <a class="nav-link " href="calendar.html"><span class="nav-icon">▦</span><span>Calendar</span></a>
+        <a class="nav-link " href="gallery.html"><span class="nav-icon">▧</span><span>Gallery</span></a>
+        <a class="nav-link " href="news.html"><span class="nav-icon">▣</span><span>News & Events</span></a>
+        <a class="nav-link " href="students.html"><span class="nav-icon">♙</span><span>Students</span></a>
+        <a class="nav-link " href="classes.html"><span class="nav-icon">▥</span><span>Classes</span></a>
+        <a class="nav-link " href="attendance.html"><span class="nav-icon">✓</span><span>Attendance</span></a>
+        <a class="nav-link " href="reports.html"><span class="nav-icon">▥</span><span>Reports</span></a>
+        <a class="nav-link active" href="staff.html"><span class="nav-icon">♧</span><span>Staff</span></a>
+        <a class="nav-link " href="library.html"><span class="nav-icon">▤</span><span>Library</span></a>
+        <a class="nav-link " href="events.html"><span class="nav-icon">☆</span><span>Events</span></a>
+        <a class="nav-link " href="contact.html"><span class="nav-icon">☎</span><span>Contact</span></a>
+        <a class="nav-link " href="location.html"><span class="nav-icon">⌖</span><span>Location</span></a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a class="nav-link " href="help.html"><span class="nav-icon">?</span><span>Help</span></a>
+        <a class="nav-link" href="teacher.html"><span class="nav-icon">▣</span><span>Teacher portal</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> School portal</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Staff</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">School Portal</span><span class="avatar">C</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Staff</span></div>
+        <div id="staff-page">
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Teaching staff</h3><p class="muted">Staff names, roles and teaching assignments.</p></div><a class="button" href="teacher.html">Teacher portal</a></div>
+            <div id="staff-directory" class="student-list" aria-live="polite">Loading staff list...</div>
+          </section>
+          <div id="staff-signed-out" class="panel" hidden><div class="notice"><b>Administrator tools</b><span>Sign in with the head administrator account to register teachers, assign classes and subjects, and view staff codes.</span><a class="button" href="login.html">Administrator sign in</a></div></div>
+          <section id="staff-admin-tools" class="panel" hidden>
+            <h3>Register a teacher</h3>
+            <p class="muted">The teacher receives a secure email invitation and a non-secret staff ID by WhatsApp. If WhatsApp delivery is unavailable, the head administrator can give the stored ID manually.</p>
+            <form id="teacher-registration-form" class="form-grid">
+              <label>Teacher full name *<input name="full_name" required minlength="2" maxlength="120"></label>
+              <label>Teacher email *<input name="email" required type="email" maxlength="254" autocomplete="email"></label>
+              <label>WhatsApp number (include country code) *<input name="whatsapp_number" required type="tel" maxlength="24" placeholder="+256700000000"></label>
+              <label>Teacher role *
+                <select id="teacher-role" name="role" required>
+                  <option value="class_teacher">Class teacher (CLA)</option>
+                  <option value="subject_teacher">Subject teacher (TAR)</option>
+                </select>
+              </label>
+              <div id="class-teacher-assignment" class="full-width">
+                <label>Assigned class *
+                  <select name="class_name">
+                    <option value="">Select a class</option>
+                    <option>Baby Class</option><option>Middle Class</option><option>Top Class</option>
+                    <option>Primary 1</option><option>Primary 2</option><option>Primary 3</option>
+                    <option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>Primary 7</option>
+                  </select>
+                </label>
+              </div>
+              <div id="subject-teacher-assignments" class="full-width" hidden>
+                <h4>Subject and class assignments *</h4>
+                <div id="subject-assignment-rows"></div>
+                <button id="add-subject-assignment" class="button secondary-button" type="button">Add class and subject</button>
+              </div>
+              <label class="checkbox full-width"><input name="whatsapp_consent" type="checkbox" required> The teacher has agreed to receive their staff ID by WhatsApp.</label>
+              <div class="full-width"><button class="button" type="submit">Register teacher and generate staff ID</button></div>
+            </form>
+            <p id="staff-admin-message" class="form-note" role="status" aria-live="polite"></p>
+            <div class="tab-list" role="tablist" aria-label="Staff information">
+              <button class="button secondary-button" type="button" data-staff-tab="names" role="tab" aria-selected="true">Names and assignments</button>
+              <button class="button secondary-button" type="button" data-staff-tab="codes" role="tab" aria-selected="false">Access codes</button>
+            </div>
+            <section id="staff-name-panel" class="staff-panel" role="tabpanel">
+              <h4>Teacher names and assignments</h4>
+              <div id="admin-staff-names" class="student-list"><p>Loading...</p></div>
+            </section>
+            <section id="staff-code-panel" class="staff-panel" role="tabpanel" hidden>
+              <h4>Staff IDs (head administrator only)</h4>
+              <div id="admin-staff-codes" class="student-list"><p>Loading...</p></div>
+            </section>
+          </section>
+        </div>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

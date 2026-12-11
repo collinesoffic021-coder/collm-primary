@@ -1,0 +1,16 @@
+project_id = "wdrctecyodpffnfcgvct"
+
+[functions.submit-admission]
+verify_jwt = false
+
+[functions.submit-contact]
+verify_jwt = false
+
+[functions.create-fee-payment]
+verify_jwt = false
+
+[functions.pesapal-ipn]
+verify_jwt = false
+
+[functions.register-teacher]
+verify_jwt = true

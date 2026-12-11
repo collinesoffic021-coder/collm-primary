@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure administrator sign in for Collm Nursery and Primary School.">
+  <title>Admin sign in | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link" href="login.html"><span class="nav-icon">♙</span><span>Parent sign in</span></a>
+        <a class="nav-link active" href="admin.html"><span class="nav-icon">⚙</span><span>Admin sign in</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Secure staff access</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Admin sign in</h1></div>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="top-actions"><span class="today-label">Restricted access</span><span class="avatar">A</span></div>
+      </header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Admin sign in</span></div>
+        <section class="panel">
+          <h3>School administrator portal</h3>
+          <p class="muted">Sign in with your school account. Your account must already have the school administrator role; this page does not create or grant admin access.</p>
+          <form id="admin-signin-form" class="form-grid">
+            <label>Email address *<input name="email" required type="email" maxlength="254" autocomplete="username"></label>
+            <label>Password *<input name="password" required type="password" autocomplete="current-password"></label>
+            <div class="full-width"><button class="button" type="submit">Sign in to Admin Portal</button></div>
+          </form>
+          <p id="admin-auth-message" class="form-note" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel">
+          <h3>First-time administrator access</h3>
+          <p class="muted">Create the account through Parent registration first. Then the Supabase project owner must grant that exact account the administrator role in the SQL Editor. Public signup cannot grant admin permissions.</p>
+          <a class="button secondary-button" href="login.html">Parent registration / sign in →</a>
+        </section>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

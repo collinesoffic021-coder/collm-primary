@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title description">
+  <title id="title">Demo school event photo</title>
+  <desc id="description">A colorful illustrated placeholder image for testing the school gallery.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9edc9"/>
+      <stop offset="1" stop-color="#f4c52e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#background)"/>
+  <circle cx="760" cy="145" r="68" fill="#fff9dc" opacity=".9"/>
+  <path d="M0 430 185 260l150 130 175-215 220 205 105-100 125 100v220H0z" fill="#075b38" opacity=".82"/>
+  <path d="M0 510 210 365l155 120 185-145 220 170 95-70 95 70v90H0z" fill="#06452d" opacity=".88"/>
+  <text x="480" y="548" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">DEMO IMAGE - NOT A REAL SCHOOL PHOTO</text>
+</svg>

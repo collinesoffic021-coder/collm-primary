@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a parent account or sign in to the Collm parent portal.">
+  <title>Parent Portal | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link" href="classes.html"><span class="nav-icon">▥</span><span>Public class roster</span></a>
+        <a class="nav-link active" href="login.html"><span class="nav-icon">↪</span><span>Parent sign in</span></a>
+        <a class="nav-link" href="students.html"><span class="nav-icon">♙</span><span>Student portal</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> School portal</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Parent Portal</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">Secure parent access</span><span class="avatar">P</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Parent portal</span></div>
+        <section class="panel">
+          <h3>Parent registration</h3>
+          <p class="muted">Parent registration creates a parent account only. The school administrator must approve each student link. Your PAR code is generated after registration.</p>
+          <form id="signup-form" class="form-grid">
+            <label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name"></label>
+            <label>Email address *<input name="email" required type="email" maxlength="254" autocomplete="email"></label>
+            <label>Password *<input name="password" required type="password" minlength="8" autocomplete="new-password"></label>
+            <div class="full-width"><button class="button" type="submit">Create parent account</button></div>
+          </form>
+        </section>
+        <section class="panel">
+          <h3>Parent sign in</h3>
+          <form id="signin-form" class="form-grid">
+            <label>Email address *<input name="email" required type="email" maxlength="254" autocomplete="username"></label>
+            <label>Password *<input name="password" required type="password" autocomplete="current-password"></label>
+            <div class="full-width"><button class="button" type="submit">Sign in to parent portal</button></div>
+          </form>
+          <p id="auth-message" class="form-note" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel">
+          <h3>School administrator?</h3>
+          <p class="muted">Administrators use a separate sign-in. Public parent registration cannot grant administrator access.</p>
+          <a class="button secondary-button" href="admin.html">Go to Admin sign in →</a>
+        </section>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

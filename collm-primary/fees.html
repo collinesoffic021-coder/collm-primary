@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fee structure, balances, payment methods and payment records.">
+  <title>Fees & Payments | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="about.html"><span class="nav-icon">ⓘ</span><span>About Us</span></a>
+        <a class="nav-link " href="admissions.html"><span class="nav-icon">▣</span><span>Admissions</span></a>
+        <a class="nav-link active" href="fees.html"><span class="nav-icon">＄</span><span>Fees & Payments</span></a>
+        <a class="nav-link " href="academics.html"><span class="nav-icon">▤</span><span>Academics</span></a>
+        <a class="nav-link " href="calendar.html"><span class="nav-icon">▦</span><span>Calendar</span></a>
+        <a class="nav-link " href="gallery.html"><span class="nav-icon">▧</span><span>Gallery</span></a>
+        <a class="nav-link " href="news.html"><span class="nav-icon">▣</span><span>News & Events</span></a>
+        <a class="nav-link " href="students.html"><span class="nav-icon">♙</span><span>Students</span></a>
+        <a class="nav-link " href="classes.html"><span class="nav-icon">▥</span><span>Classes</span></a>
+        <a class="nav-link " href="attendance.html"><span class="nav-icon">✓</span><span>Attendance</span></a>
+        <a class="nav-link " href="reports.html"><span class="nav-icon">▥</span><span>Reports</span></a>
+        <a class="nav-link " href="staff.html"><span class="nav-icon">♧</span><span>Staff</span></a>
+        <a class="nav-link " href="library.html"><span class="nav-icon">▤</span><span>Library</span></a>
+        <a class="nav-link " href="events.html"><span class="nav-icon">☆</span><span>Events</span></a>
+        <a class="nav-link " href="contact.html"><span class="nav-icon">☎</span><span>Contact</span></a>
+        <a class="nav-link " href="location.html"><span class="nav-icon">⌖</span><span>Location</span></a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a class="nav-link " href="help.html"><span class="nav-icon">?</span><span>Help</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> School portal</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Fees & Payments</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">School Portal</span><span class="avatar">C</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Fees & Payments</span></div>
+        
+        <section class="panel"><div class="panel-heading"><div><h3>Fees Structure</h3><p class="muted">Illustrative layout — confirm actual fees with the school office.</p></div><span class="pill">Per term</span></div><div class="table-wrap"><table><thead><tr><th>Level</th><th>Fee per term (UGX)</th><th>Includes</th></tr></thead><tbody><tr><td>Nursery</td><td>To be confirmed</td><td>Confirm with office</td></tr><tr><td>Primary 1–4</td><td>To be confirmed</td><td>Confirm with office</td></tr><tr><td>Primary 5–7</td><td>To be confirmed</td><td>Confirm with office</td></tr></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><div><h3>Pay an Invoice Online</h3><p class="muted">Enter the invoice number and guardian email provided by the school. The amount is loaded securely from the invoice; it cannot be changed here.</p></div><span class="pill">UGX</span></div><form id="fee-payment-form" class="form-grid"><label>Invoice number *<input name="invoice_number" required maxlength="40" autocomplete="off" placeholder="e.g. INV-2026-001"></label><label>Parent/guardian email *<input name="email" required type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label><div class="full-width"><button class="button" type="submit">Continue to secure payment →</button><p class="form-note" id="form-message" role="status"></p></div></form></section>
+        <section class="panel"><h3>Other Payment Information</h3><div class="payment-grid"><div class="payment-card"><b>Mobile Money</b><p>Contact the school office for verified payment details.</p></div><div class="payment-card"><b>Bank</b><p>Request official bank details from the school.</p></div><div class="payment-card"><b>Cash</b><p>Visit the school office for assistance.</p></div></div></section>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>

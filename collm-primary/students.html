@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learner records and student information.">
+  <title>Students | Collm Nursery and Primary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/backend-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>COLLM</strong><small>Nursery & Primary School</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="about.html"><span class="nav-icon">ⓘ</span><span>About Us</span></a>
+        <a class="nav-link " href="admissions.html"><span class="nav-icon">▣</span><span>Admissions</span></a>
+        <a class="nav-link " href="fees.html"><span class="nav-icon">＄</span><span>Fees & Payments</span></a>
+        <a class="nav-link " href="academics.html"><span class="nav-icon">▤</span><span>Academics</span></a>
+        <a class="nav-link " href="calendar.html"><span class="nav-icon">▦</span><span>Calendar</span></a>
+        <a class="nav-link " href="gallery.html"><span class="nav-icon">▧</span><span>Gallery</span></a>
+        <a class="nav-link " href="news.html"><span class="nav-icon">▣</span><span>News & Events</span></a>
+        <a class="nav-link active" href="students.html"><span class="nav-icon">♙</span><span>Students</span></a>
+        <a class="nav-link " href="classes.html"><span class="nav-icon">▥</span><span>Classes</span></a>
+        <a class="nav-link " href="attendance.html"><span class="nav-icon">✓</span><span>Attendance</span></a>
+        <a class="nav-link " href="reports.html"><span class="nav-icon">▥</span><span>Reports</span></a>
+        <a class="nav-link " href="staff.html"><span class="nav-icon">♧</span><span>Staff</span></a>
+        <a class="nav-link " href="library.html"><span class="nav-icon">▤</span><span>Library</span></a>
+        <a class="nav-link " href="events.html"><span class="nav-icon">☆</span><span>Events</span></a>
+        <a class="nav-link " href="contact.html"><span class="nav-icon">☎</span><span>Contact</span></a>
+        <a class="nav-link " href="location.html"><span class="nav-icon">⌖</span><span>Location</span></a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a class="nav-link " href="help.html"><span class="nav-icon">?</span><span>Help</span></a>
+        <a class="nav-link" href="login.html"><span class="nav-icon">↪</span><span>Parent sign in</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> School portal</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">COLLM NURSERY AND PRIMARY SCHOOL</span><h1>Students</h1></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="today-label">School Portal</span><span class="avatar">C</span></div></header>
+      <div class="page-content">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Students</span></div>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Account portal</h3><p class="muted">Available tools are based on your verified account role. Student details stay private until a school administrator approves a parent link.</p></div><a href="classes.html">View public class roster</a></div>
+          <div id="signed-out-area" hidden><div class="notice"><b>Parent sign in required</b><span>Sign in or create a parent account to receive your PAR code, request student links, and see approved student fee details.</span><a class="button" href="login.html">Sign in or register</a></div></div>
+          <div id="student-portal">
+            <p id="portal-message" class="form-note" role="status" aria-live="polite"></p>
+            <div id="portal-session-actions" class="notice" hidden>
+              <b id="portal-role-label"></b>
+              <button class="button secondary-button" id="signout-button" type="button">Sign out</button>
+            </div>
+            <section id="parent-area" hidden>
+              <div class="notice"><b>Welcome, <span id="parent-name"></span></b><span>Your parent code: <strong id="parent-code"></strong>. Keep this code for school-office identification.</span></div>
+              <h3>Link a student</h3>
+              <p class="muted">Enter a student's STU code to request access. A code alone never reveals a student's details; the school has to approve your request.</p>
+              <form id="request-link-form" class="form-grid">
+                <label>Student code *<input name="student_code" required maxlength="8" pattern="STU[A-Fa-f0-9]{5}" placeholder="STUxxxxx" autocomplete="off"></label>
+                <div class="full-width"><button class="button" type="submit">Request student link</button></div>
+              </form>
+              <h3>Your student accounts</h3>
+              <div id="linked-students" class="student-list"><p>Loading linked students...</p></div>
+            </section>
+            <section id="admin-area" class="admin-area" hidden>
+              <h3>School administration</h3>
+              <p class="muted">Enroll students and review parent-to-student access requests. Each parent link is reviewed separately.</p>
+              <p><a class="button secondary-button" href="staff.html">Open staff administration</a></p>
+              <form id="admin-student-form" class="form-grid">
+                <label>Student full name *<input name="full_name" required minlength="2" maxlength="120"></label>
+                <label>Class *
+                  <select name="class_name" required>
+                    <option value="">Select a class</option>
+                    <option>Baby Class</option><option>Middle Class</option><option>Top Class</option>
+                    <option>Primary 1</option><option>Primary 2</option><option>Primary 3</option>
+                    <option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>Primary 7</option>
+                  </select>
+                </label>
+                <label>Date of birth<input name="date_of_birth" type="date"></label>
+                <div class="full-width"><button class="button" type="submit">Enroll student and generate STU code</button></div>
+              </form>
+              <h4>Pending parent link requests</h4>
+              <div id="link-requests" class="student-list"><p>Loading requests...</p></div>
+              <h4>Enrolled students</h4>
+              <ul id="admin-students" class="clean-list"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">© <span data-year></span> Collm Nursery and Primary School. All rights reserved.</footer>
+    </main>
+  </div>
+</body>
+</html>
